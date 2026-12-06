@@ -10,7 +10,7 @@ import { cn, container } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Business websites, custom web applications, backend and API development, Flutter mobile apps, automation and AI integration, and online IT and CAPE Computer Science tutoring.",
+    "Business websites, local business booking and order forms, custom web applications, backend and API development, Flutter mobile apps, automation and AI integration, and online IT and CAPE Computer Science tutoring.",
   alternates: { canonical: "/services" },
 };
 

@@ -44,7 +44,7 @@ export interface SkillGroup {
 export interface Service {
   slug: string;
   href?: string;
-  icon: "globe" | "layout" | "server" | "phone" | "bot" | "book";
+  icon: "globe" | "layout" | "server" | "phone" | "bot" | "book" | "store";
   title: string;
   summary: string;
   includes: string[];
