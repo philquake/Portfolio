@@ -22,6 +22,26 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "local-business",
+    icon: "store",
+    title: "Local Business Websites and Booking",
+    summary: "A website that takes bookings or orders, with a simple dashboard to manage them.",
+    includes: ["Local business websites", "Booking forms", "Order forms", "Simple admin dashboards"],
+    description:
+      "I build websites and small web apps for local businesses. Customers can book or order online, and you see what has come in on a simple admin page.",
+    applications: [
+      "Taking appointment or reservation requests online",
+      "Collecting orders without back-and-forth messages",
+      "Keeping bookings and orders in one list",
+    ],
+    deliverables: [
+      "A website that works on phones",
+      "A booking or order form",
+      "An admin dashboard to view and update requests",
+      "Deployment and handover notes",
+    ],
+  },
+  {
     slug: "web-applications",
     icon: "layout",
     title: "Custom Web Application Development",
