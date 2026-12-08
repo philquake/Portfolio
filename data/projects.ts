@@ -566,8 +566,8 @@ export const projects: Project[] = [
       architecture: [
         "Statically generated Next.js App Router pages, with attorneys, practice areas and articles in a typed data file",
         "Tailwind CSS for layout and responsive behaviour",
-        "The attorney filter and mobile menu use CSS and native HTML, with no JavaScript of their own",
-        "One small client component for the demonstration form, which sends and stores nothing",
+        "The attorney filter uses CSS only, and the mobile menu opens with native HTML",
+        "Two small client components: the menu marks the current page, and the demonstration form sends and stores nothing",
         "Photos from Unsplash served through next/image",
       ],
       features: ["Practice area pages", "Filterable attorney directory", "Attorney profiles", "Articles", "Consultation request form (demonstration)"],
@@ -613,8 +613,8 @@ export const projects: Project[] = [
       architecture: [
         "Statically generated Next.js App Router pages, with services, projects and FAQs in a typed data file",
         "Tailwind CSS for layout and responsive behaviour",
-        "The project filter, FAQ and mobile menu use CSS and native HTML, with no JavaScript of their own",
-        "One small client component for the demonstration form, which sends and stores nothing",
+        "The project filter uses CSS only, and the FAQ and mobile menu open with native HTML",
+        "Two small client components: the menu marks the current page, and the demonstration form sends and stores nothing",
         "Photos from Unsplash served through next/image",
       ],
       features: ["Service pages", "Filterable project gallery", "FAQ", "Quote request form (demonstration)", "Floating message button"],
