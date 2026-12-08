@@ -564,7 +564,7 @@ export const projects: Project[] = [
       solution:
         "A restrained navy and serif design with practice area pages, an attorney directory filtered by position, individual profiles, short articles and a consultation form. Monograms stand in for portraits, so no real face carries a made-up name.",
       architecture: [
-        "Statically generated Next.js App Router pages, with all copy in one typed data file",
+        "Statically generated Next.js App Router pages, with attorneys, practice areas and articles in a typed data file",
         "Tailwind CSS for layout and responsive behaviour",
         "The attorney filter and mobile menu use CSS and native HTML, with no JavaScript of their own",
         "One small client component for the demonstration form, which sends and stores nothing",
@@ -611,7 +611,7 @@ export const projects: Project[] = [
       solution:
         "A bold navy and yellow design with large photography, numbered services, a project gallery filtered by type, a process outline, common questions and a quote form.",
       architecture: [
-        "Statically generated Next.js App Router pages, with all copy in one typed data file",
+        "Statically generated Next.js App Router pages, with services, projects and FAQs in a typed data file",
         "Tailwind CSS for layout and responsive behaviour",
         "The project filter, FAQ and mobile menu use CSS and native HTML, with no JavaScript of their own",
         "One small client component for the demonstration form, which sends and stores nothing",
