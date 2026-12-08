@@ -38,7 +38,7 @@ npm test         # node --test lib/  (form validation)
 
 ```text
 app/(site)/     pages that share Header and Footer
-app/demos/      two fictional business sites with their own look
+app/demos/      two fictional multi-page business sites (law firm, builder) with their own look
 app/api/        contact endpoint
 components/     layout, navigation, sections, projects, forms, ui
 ```
@@ -47,10 +47,10 @@ components/     layout, navigation, sections, projects, forms, ui
 
 - **Never invent facts about Phillip.** No employment history, qualifications, years of experience, testimonials, statistics, pricing or live URLs. Project facts come from each project's own README.
 - **Content goes in `data/` or `content/`, not in page components.** A blank `""` in `data/site.ts` hides the matching link or button everywhere; keep that behaviour.
-- **Server Components by default.** The only client components are `Nav`, `ThemeToggle`, `ProjectFilter`, `ContactForm` and the React Bits effects `SplitFlapText`, `GlareHover` and `DepthCarousel` (in `components/ui/`; `DepthCarousel` needs `gsap`).
+- **Server Components by default.** The only client components are `Nav`, `ThemeToggle`, `ProjectFilter`, `ContactForm`, `DemoForm` (demo sites only) and the React Bits effects `SplitFlapText`, `GlareHover` and `DepthCarousel` (in `components/ui/`; `DepthCarousel` needs `gsap`).
 - **Design:** dark-first, near-black background, one teal accent, thin borders, small radius (`rounded-md`), Geist and Geist Mono. Use the tokens (`bg-bg`, `bg-surface`, `border-line`, `text-fg`, `text-muted`, `text-accent`), not raw colours. The demo sites are the one exception: they use fixed hex colours so they ignore the theme.
 - **Drafts:** blog posts with `draft: true` show a "Draft" label and are kept out of the sitemap and search engines.
-- Demo businesses (Saltmarsh Coffee, Marlow Home Repairs) are fictional and must stay labelled as demonstrations.
+- Demo businesses (Calder Vaughn & Reid, Bluestone Build & Maintain) are fictional and must stay labelled as demonstrations. Their pages are `noindex` and not in the sitemap, their copy is in `data/demos/`, their forms must never call `/api/contact`, and photo credits are in `public/images/demos/CREDITS.md`.
 
 ## Gotchas
 
