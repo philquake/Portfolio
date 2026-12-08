@@ -39,7 +39,7 @@ export const projects: Project[] = [
     featured: true,
     caseStudy: {
       overview:
-        "Penny is a personal finance app that pairs a Flutter client for iOS and Android with a FastAPI backend on PostgreSQL. It started as a self-hosted app for a small trusted group and is being prepared for public release.",
+        "Penny is a personal finance app that pairs a Flutter client for iOS and Android with a FastAPI backend on PostgreSQL. It started as a self-hosted app for a small trusted group and is being prepared for public release as a freemium subscription, Penny Plus.",
       problem:
         "Budgeting apps hold some of the most sensitive data a person has, and most of them can read all of it on their servers. Penny set out to give people full financial tracking without asking them to trust the server with their numbers.",
       objectives: [
@@ -55,17 +55,29 @@ export const projects: Project[] = [
         "Riverpod providers and controllers hold session, vault and data state",
         "Repositories sit on a vault layer that applies data rules and ledger maths over decrypted records held in memory, with an encrypted on-device cache and a sync queue",
         "FastAPI routers call a single CRUD layer, the only code that touches SQL, through SQLAlchemy to PostgreSQL",
-        "Alembic migrations, with a migrate script that takes a verified backup before upgrading",
+        "Alembic migrations, with a migrate script that takes a verified backup before upgrading on self-hosted servers",
+        "The public API runs on Fly.io with Neon Postgres, with email through Resend",
+        "GitHub Actions runs the backend and Flutter tests, and a merge deploys the API only when both pass",
       ],
       features: [
-        "Sign-up with email verification, password reset and Google sign-in",
-        "New devices approved by scanning a QR code on a trusted device, plus a recovery key",
+        "Sign-up with email verification and password reset, Google sign-in, and Sign in with Apple on iOS",
+        "A first-run questionnaire that sets up a real first expense and a debt, savings goal or budget, with no sample data",
+        "New devices approved by scanning a QR code on a trusted device, plus a recovery key; up to five devices per account, each revocable",
+        "Works offline from an encrypted on-device cache and syncs when back online",
         "Transactions, accounts, transfers, recurring transactions and custom categories",
-        "Budget plans with weekly, monthly or yearly periods and threshold notifications",
-        "Savings goals and credit card and loan tracking with daily interest",
+        "Budget plans with weekly, monthly or yearly periods, and an offer to carry leftover money forward",
+        "Savings goals, and credit card and loan tracking with daily interest and a debt-free date",
+        "Payoff planner comparing the avalanche and snowball methods, with interest saved (Plus)",
         "On-device receipt scanning that fills in a draft transaction",
-        "Monthly reports, CSV import and export, light and dark themes",
-        "Admin dashboard with health, database and integration status",
+        "Statement import from CSV, TSV, OFX/QFX, XLSX and PDF, parsed on the device with duplicate checks (scanned PDFs on Android)",
+        "CSV and Excel workbook export (Plus)",
+        "Reports by category and time range, with net worth trend and cash-flow forecast on Plus",
+        "Local notifications computed on the phone: budget thresholds and expense reminders",
+        "Home-screen widgets on Android and iPhone for quick add and cash on hand",
+        "Light and dark themes, motion that respects reduce-motion, and switchable haptics",
+        "Account deletion from Settings",
+        "Subscriptions through RevenueCat, confirmed by the server before Plus is granted",
+        "Admin dashboard with health, crash groups, feedback and an audit log, and no access to financial data",
       ],
       challenges: [
         {
@@ -82,6 +94,21 @@ export const projects: Project[] = [
           challenge: "A password reset must not become a way into someone's data.",
           solution:
             "The data key is never derived from the password. It is sealed to device keys (X25519) and to a recovery key, so resetting a password gives access to the account but not to the records.",
+        },
+        {
+          challenge: "A subscription's limits are hard to enforce on data the server cannot read.",
+          solution:
+            "Most Plus limits are enforced in the app, and the server enforces the one it can see, which devices may back up. If Plus lapses, every record is kept and stays readable.",
+        },
+        {
+          challenge: "Restoring the database from a backup can leave devices quietly out of step.",
+          solution:
+            "A restore is followed by a script that tells every device to sync from scratch and push back the encrypted records the backup was missing.",
+        },
+        {
+          challenge: "Encryption does not hide everything.",
+          solution:
+            "Records are padded to blur their size, and the limits are documented: the server still sees account details such as email and IP address, and the encryption protects against reading, not tampering.",
         },
       ],
       lessons: [
@@ -109,6 +136,10 @@ export const projects: Project[] = [
       img("cxc-platform", "05-quizzes.png", "CXC Platform practice quizzes page"),
       img("cxc-platform", "06-sql-practice.png", "CXC Platform SQL practice sandbox"),
       img("cxc-platform", "07-spreadsheet.png", "CXC Platform spreadsheet formula practice"),
+      img("cxc-platform", "08-dashboard.png", "CXC Platform progress dashboard with level, XP, streak and badges"),
+      img("cxc-platform", "09-quiz.png", "CXC Platform multiple choice quiz question"),
+      img("cxc-platform", "10-flashcards.png", "CXC Platform flashcard review of due cards"),
+      img("cxc-platform", "11-study-plan.png", "CXC Platform study plan counting down to an exam date"),
     ],
     sourceUrl: "https://github.com/philquake/cxc_platform",
     featured: true,
