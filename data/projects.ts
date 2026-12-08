@@ -211,6 +211,7 @@ export const projects: Project[] = [
       img("pokedatabase", "04-types.png", "Pokédatabase types page"),
       img("pokedatabase", "05-moves.png", "Pokédatabase moves table with filters"),
       img("pokedatabase", "06-rankings.png", "Pokédatabase competitive rankings by base stats"),
+      img("pokedatabase", "07-evolution.png", "Pokédatabase evolution chain for Bulbasaur with the level needed for each step"),
     ],
     sourceUrl: "https://github.com/philquake/PokeDatabase",
     featured: true,
@@ -236,7 +237,7 @@ export const projects: Project[] = [
       ],
       features: [
         "Pokédex listing with search by name and region and type filters",
-        "Detail pages with types, base stats, type defenses, evolution chain, moves, encounters and alternate forms (regional variants, Megas, Gigantamax)",
+        "Detail pages with types, base stats, type defenses, evolution chain with the level, item, trade or other requirement for each step, moves, encounters and alternate forms (regional variants, Megas, Gigantamax)",
         "Browse pages for types, regions, abilities, moves, items and competitive rankings with speed tiers",
         "Shareable comparison of two to four Pokémon: stats, weaknesses and shared moves",
         "Anonymous, shareable team builder with defensive weaknesses, move-type coverage and coverage suggestions",
