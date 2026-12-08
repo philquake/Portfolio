@@ -43,7 +43,7 @@ export default async function Project({ params }: PageProps<"/demos/bluestone-bu
             </div>
           </dl>
           <p className="mt-5 text-sm text-[#4b5563]">A sample project with a stock photo, not work that was carried out.</p>
-          <Link href={`${company.base}/projects`} className={`${display} mt-5 inline-block text-lg text-[#0b1f38] underline`}>
+          <Link href={`${company.base}/projects`} className={`${display} mt-3 inline-flex min-h-11 items-center text-lg text-[#0b1f38] underline`}>
             All projects
           </Link>
         </aside>

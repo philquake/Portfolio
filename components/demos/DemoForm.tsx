@@ -10,7 +10,10 @@ export interface DemoField {
   required?: boolean;
 }
 
-const input = "mt-1.5 w-full border border-[#cbd2dc] bg-white px-3 py-2.5 text-base text-[#111827]";
+const input = "mt-1.5 w-full border border-[#6b7280] bg-white px-3 py-2.5 text-base text-[#111827]";
+
+// Browser autofill hints, keyed by field name.
+const autoComplete: Record<string, string> = { name: "name", email: "email", phone: "tel" };
 
 /** Form for the fictional demo businesses: the browser validates, nothing is sent or stored. */
 export function DemoForm({ fields, submit, buttonClass }: { fields: DemoField[]; submit: string; buttonClass: string }) {
@@ -18,10 +21,10 @@ export function DemoForm({ fields, submit, buttonClass }: { fields: DemoField[];
 
   if (done) {
     return (
-      <div role="status" className="border border-[#cbd2dc] bg-white p-6 text-[#111827]">
+      <div ref={(el) => el?.focus()} tabIndex={-1} role="status" className="border border-[#cbd2dc] bg-white p-6 text-[#111827]">
         <p className="text-lg font-semibold">Demo form: nothing was sent.</p>
         <p className="mt-2">This is a fictional business, so your details were not sent or saved.</p>
-        <button type="button" onClick={() => setDone(false)} className="mt-4 underline">
+        <button type="button" onClick={() => setDone(false)} className="mt-3 min-h-11 cursor-pointer underline">
           Back to the form
         </button>
       </div>
@@ -54,12 +57,12 @@ export function DemoForm({ fields, submit, buttonClass }: { fields: DemoField[];
               ))}
             </select>
           ) : (
-            <input name={name} type={type} required={required} className={input} />
+            <input name={name} type={type} autoComplete={autoComplete[name]} required={required} className={input} />
           )}
         </label>
       ))}
       <div className="sm:col-span-2">
-        <button type="submit" className={buttonClass}>
+        <button type="submit" className={`${buttonClass} cursor-pointer`}>
           {submit}
         </button>
         <p className="mt-3 font-normal text-[#4b5563]">Demonstration only: please do not enter real personal details.</p>

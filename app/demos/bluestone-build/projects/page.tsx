@@ -19,7 +19,7 @@ export default function Projects() {
           <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
               <li key={project.slug} data-group={project.category}>
-                <ProjectTile project={project} />
+                <ProjectTile project={project} heading="h2" />
               </li>
             ))}
           </ul>

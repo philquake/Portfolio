@@ -14,7 +14,7 @@ export default function Insights() {
           <li key={article.slug} className="py-7">
             <p className="text-sm text-[#4b5563]">{article.area}</p>
             <h2 className={`${serif} mt-2 text-2xl font-semibold`}>
-              <Link href={`${firm.base}/insights/${article.slug}`} className="hover:underline">
+              <Link href={`${firm.base}/insights/${article.slug}`} className="inline-block py-2 hover:underline">
                 {article.title}
               </Link>
             </h2>

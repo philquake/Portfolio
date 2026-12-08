@@ -19,7 +19,7 @@ export default function Attorneys() {
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {attorneys.map((person) => (
               <li key={person.slug} data-group={person.rank}>
-                <AttorneyCard person={person} />
+                <AttorneyCard person={person} heading="h2" />
               </li>
             ))}
           </ul>

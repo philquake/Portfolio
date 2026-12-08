@@ -18,6 +18,9 @@ export const metadata: Metadata = {
 export default function BuildLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`${condensed.variable} flex flex-1 flex-col bg-white text-[#1f2937] [--accent:#8a6d00]`}>
+      <a href="#content" className="sr-only focus:not-sr-only focus:block focus:bg-white focus:p-3 focus:font-semibold focus:text-[#0b1f38]">
+        Skip to content
+      </a>
       <div className="bg-[#081729] text-xs text-white">
         <div className={`${wrap} flex flex-wrap items-center gap-x-6 gap-y-1 py-2`}>
           <span className="flex items-center gap-2">
@@ -45,7 +48,7 @@ export default function BuildLayout({ children }: { children: React.ReactNode })
         </div>
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main id="content" className="flex-1">{children}</main>
 
       <footer className="bg-[#081729] text-sm text-[#c9d4e4] [--accent:#f4d412]">
         <div className={`${wrap} grid gap-10 py-14 md:grid-cols-3`}>
@@ -59,17 +62,17 @@ export default function BuildLayout({ children }: { children: React.ReactNode })
               {company.phone}
             </p>
           </div>
-          <nav aria-label="Footer" className="flex flex-col items-start gap-2">
+          <nav aria-label="Footer" className="flex flex-col items-start">
             {nav.map((item) => (
-              <Link key={item.href} href={company.base + item.href} className="hover:underline">
+              <Link key={item.href} href={company.base + item.href} className="py-3 hover:underline">
                 {item.label}
               </Link>
             ))}
           </nav>
-          <ul className="space-y-2">
+          <ul>
             {services.map((service) => (
               <li key={service.slug}>
-                <Link href={`${company.base}/services/${service.slug}`} className="hover:underline">
+                <Link href={`${company.base}/services/${service.slug}`} className="inline-block py-3 hover:underline">
                   {service.name}
                 </Link>
               </li>

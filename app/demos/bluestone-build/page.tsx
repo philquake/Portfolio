@@ -16,11 +16,11 @@ export default function BuildHome() {
           fill
           preload
           sizes="100vw"
-          className="-z-10 object-cover opacity-35"
+          className="-z-10 object-cover opacity-25"
         />
         <div className={`${wrap} py-24 sm:py-36`}>
           <p className={`${display} text-lg text-[#f4d412]`}>Construction and maintenance across Jamaica</p>
-          <h1 className={`${display} mt-3 max-w-3xl text-6xl leading-[0.95] sm:text-8xl`}>Built right, from the ground up.</h1>
+          <h1 className={`${display} mt-3 max-w-3xl text-balance text-6xl leading-[0.95] sm:text-8xl`}>Built right, from the ground up.</h1>
           <p className="mt-6 max-w-xl text-lg">Design, new builds, renovation and upkeep for homeowners, developers and families building from abroad.</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href={`${company.base}/quote`} className={button}>
@@ -55,7 +55,7 @@ export default function BuildHome() {
       <section className={`${wrap} pb-20`}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className={h2}>Recent projects</h2>
-          <Link href={`${company.base}/projects`} className="font-semibold text-[#0b1f38] underline underline-offset-4">
+          <Link href={`${company.base}/projects`} className="inline-flex min-h-11 items-center font-semibold text-[#0b1f38] underline underline-offset-4">
             All sample projects
           </Link>
         </div>

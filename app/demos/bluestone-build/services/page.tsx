@@ -8,7 +8,7 @@ export default function Services() {
     <>
       <PageHead title="Services" intro="One team from drawings to upkeep." image="/images/demos/build/construction.jpg" />
       <section className={`${wrap} pb-20 pt-6`}>
-        <ServiceGrid />
+        <ServiceGrid heading="h2" />
       </section>
       <QuoteBanner />
     </>

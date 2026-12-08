@@ -26,7 +26,7 @@ export function CssFilter({
         {[["all", "All"] as const, ...options].map(([value, text]) => (
           <label
             key={value}
-            className="cursor-pointer border-b-2 border-transparent py-2 has-[:checked]:border-current has-[:focus-visible]:outline-2"
+            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center border-b-2 border-transparent has-[:checked]:border-current has-[:focus-visible]:outline-2"
           >
             <input type="radio" name={id} value={value} defaultChecked={value === "all"} className="sr-only" />
             {text}

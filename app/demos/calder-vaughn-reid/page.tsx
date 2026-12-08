@@ -12,7 +12,7 @@ export default function LawHome() {
       <section className={`${wrap} grid items-center gap-10 py-14 lg:grid-cols-2 lg:py-20`}>
         <div>
           <p className={eyebrow}>Kingston, Jamaica</p>
-          <h1 className={`${serif} mt-4 text-4xl font-semibold leading-tight sm:text-6xl`}>Clear advice for decisions that matter.</h1>
+          <h1 className={`${serif} mt-4 text-balance text-4xl font-semibold leading-tight sm:text-6xl`}>Clear advice for decisions that matter.</h1>
           <p className="mt-6 max-w-lg text-lg text-[#4b5563]">
             Property, business, family and estate matters for people in Jamaica and for those managing affairs here from abroad.
           </p>
@@ -20,7 +20,7 @@ export default function LawHome() {
             <Link href={`${firm.base}/contact`} className={button}>
               Request a consultation
             </Link>
-            <Link href={`${firm.base}/attorneys`} className="text-sm font-semibold text-[#0f2a4a] underline underline-offset-4">
+            <Link href={`${firm.base}/attorneys`} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#0f2a4a] underline underline-offset-4">
               Meet our attorneys
             </Link>
           </div>
@@ -79,7 +79,7 @@ export default function LawHome() {
             <p className="mt-5 text-[#4b5563]">
               We are a small firm. The attorney you meet is the one who knows your file, and you are told what happens next at every stage.
             </p>
-            <Link href={`${firm.base}/about`} className="mt-6 inline-block font-semibold text-[#0f2a4a] underline underline-offset-4">
+            <Link href={`${firm.base}/about`} className="mt-4 inline-flex min-h-11 items-center font-semibold text-[#0f2a4a] underline underline-offset-4">
               More about the firm
             </Link>
           </div>
@@ -93,8 +93,8 @@ export default function LawHome() {
           {articles.map((article) => (
             <li key={article.slug} className="border-t-2 border-[#b8964b] pt-5">
               <p className="text-sm text-[#4b5563]">{article.area}</p>
-              <h3 className={`${serif} mt-2 text-xl font-semibold`}>
-                <Link href={`${firm.base}/insights/${article.slug}`} className="hover:underline">
+              <h3 className={`${serif} mt-1 text-xl font-semibold`}>
+                <Link href={`${firm.base}/insights/${article.slug}`} className="inline-block py-2 hover:underline">
                   {article.title}
                 </Link>
               </h3>

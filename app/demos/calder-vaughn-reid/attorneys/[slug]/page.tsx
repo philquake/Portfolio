@@ -33,7 +33,7 @@ export default async function AttorneyProfile({ params }: PageProps<"/demos/cald
         <ul className="mt-4 flex flex-wrap gap-3">
           {person.areas.map((slug) => (
             <li key={slug}>
-              <Link href={`${firm.base}/practice-areas/${slug}`} className="block border border-[#cbd2dc] px-4 py-2 text-sm hover:bg-[#f4f6fa]">
+              <Link href={`${firm.base}/practice-areas/${slug}`} className="flex min-h-11 items-center border border-[#cbd2dc] px-4 text-sm transition-colors hover:bg-[#f4f6fa]">
                 {getArea(slug)?.name}
               </Link>
             </li>

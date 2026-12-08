@@ -8,7 +8,7 @@ export default function PracticeAreas() {
     <>
       <PageHead label="What we do" title="Practice areas" intro="Choose an area to see the kinds of matter we handle and who handles them." />
       <section className={`${wrap} pb-20 pt-6`}>
-        <AreaGrid />
+        <AreaGrid heading="h2" />
       </section>
       <ConsultBanner />
     </>
