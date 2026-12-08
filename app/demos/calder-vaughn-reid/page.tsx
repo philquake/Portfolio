@@ -66,8 +66,8 @@ export default function LawHome() {
         <div className={`${wrap} grid items-center gap-10 py-16 md:grid-cols-2`}>
           <div className="relative aspect-[3/2]">
             <Image
-              src="/images/demos/law/library.jpg"
-              alt="Shelves of bound law reports"
+              src="/images/demos/law/justice.jpg"
+              alt="Statue of Lady Justice holding a pair of scales"
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"

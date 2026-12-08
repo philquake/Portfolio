@@ -1,4 +1,4 @@
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { Barlow_Condensed } from "next/font/google";
 import Link from "next/link";
@@ -79,19 +79,10 @@ export default function BuildLayout({ children }: { children: React.ReactNode })
             ))}
           </ul>
         </div>
-        {/* Extra bottom room so the floating button never covers this line. */}
-        <p className={`${wrap} border-t border-white/15 pb-24 pt-6`}>
+        <p className={`${wrap} border-t border-white/15 py-6`}>
           {company.name} is a fictional business created for demonstration.
         </p>
       </footer>
-
-      <Link
-        href={`${company.base}/quote`}
-        className="fixed bottom-4 right-4 z-10 flex size-14 items-center justify-center rounded-full bg-[#147a43] text-white shadow-lg"
-      >
-        <MessageCircle className="size-6" aria-hidden="true" />
-        <span className="sr-only">Send us a message</span>
-      </Link>
     </div>
   );
 }

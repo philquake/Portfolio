@@ -10,14 +10,9 @@ export default function BuildHome() {
   return (
     <>
       <section className="relative isolate bg-[#1e293b] text-white">
-        <Image
-          src="/images/demos/build/hero.jpg"
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          className="-z-10 object-cover opacity-20"
-        />
+        <Image src="/images/demos/build/construction.jpg" alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
+        {/* Shade only where the text sits, so the photo still reads on wide screens. */}
+        <div className="absolute inset-0 -z-10 bg-[#1e293b]/80 lg:bg-transparent lg:bg-linear-to-r lg:from-[#1e293b] lg:via-[#1e293b]/80 lg:via-70% lg:to-transparent" />
         <div className={`${wrap} py-24 sm:py-36`}>
           <p className={`${display} text-xl text-[#fdba74]`}>Construction and maintenance across Jamaica</p>
           <h1 className={`${display} mt-3 max-w-3xl text-balance text-6xl leading-[0.95] sm:text-8xl`}>Built right, from the ground up.</h1>

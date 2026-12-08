@@ -617,7 +617,7 @@ export const projects: Project[] = [
         "Two small client components: the menu marks the current page, and the demonstration form sends and stores nothing",
         "Photos from Unsplash served through next/image",
       ],
-      features: ["Service pages", "Filterable project gallery", "FAQ", "Quote request form (demonstration)", "Floating message button"],
+      features: ["Service pages", "Filterable project gallery", "FAQ", "Quote request form (demonstration)"],
       challenges: [
         {
           challenge: "Building trust without inventing reviews or statistics.",

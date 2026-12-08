@@ -14,7 +14,6 @@ export const nav = [
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
-  { href: "/quote", label: "Contact" },
 ];
 
 const photo = (file: string) => `/images/demos/build/${file}.jpg`;

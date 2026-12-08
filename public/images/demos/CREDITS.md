@@ -5,10 +5,9 @@ All photos are from Unsplash under the Unsplash License (https://unsplash.com/li
 | File | Photographer | Source |
 | --- | --- | --- |
 | law/hero.jpg | Nhan Hoang | https://unsplash.com/photos/_NChq9Wlyds |
-| law/library.jpg | Nasser Eledroos | https://unsplash.com/photos/20fmGtxKs_I |
+| law/justice.jpg | Tingey Injury Law Firm | https://unsplash.com/photos/yCdPU73kGSc |
 | law/meeting-room.jpg | S O C I A L . C U T | https://unsplash.com/photos/1RT4txDDAbM |
 | law/signing.jpg | Cytonn Photography | https://unsplash.com/photos/GJao3ZTX9gU |
-| build/hero.jpg | Brett Jordan | https://unsplash.com/photos/jEP4vsHrSM8 |
 | build/design.jpg | Daniel McCullough | https://unsplash.com/photos/HtBlQdxfG9k |
 | build/construction.jpg | Design Hills | https://unsplash.com/photos/hfI0pr6g4yw |
 | build/renovation.jpg | immo RENOVATION | https://unsplash.com/photos/UqNEbyRQ660 |
