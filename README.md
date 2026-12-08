@@ -55,7 +55,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the live address, plus the contact form variables,
 
 ```text
 app/(site)/     pages that share the header and footer
-app/demos/      two demonstration business websites
+app/demos/      two multi-page demonstration business websites (law firm, builder)
 app/api/        contact form endpoint
 components/     layout, navigation, sections, projects, forms, ui
 data/           all site content

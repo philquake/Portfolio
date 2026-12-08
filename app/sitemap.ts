@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...navigation.map((n) => n.href),
     ...projects.map((p) => `/projects/${p.slug}`),
-    ...projects.flatMap((p) => (p.liveUrl?.startsWith("/") ? [p.liveUrl] : [])),
     ...getPosts()
       .filter((p) => !p.draft)
       .map((p) => `/blog/${p.slug}`),
