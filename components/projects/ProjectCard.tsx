@@ -10,7 +10,7 @@ import type { Project } from "@/types";
 
 /** 16:10 cover: one desktop screenshot, three phone screenshots, or a placeholder. */
 export function ProjectCover({ project, priority }: { project: Project; priority?: boolean }) {
-  const frame = "relative aspect-[16/10] overflow-hidden rounded-md border border-line bg-surface";
+  const frame = "relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface";
   const shots = project.screenshots;
 
   if (shots.length === 0) {

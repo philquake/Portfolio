@@ -24,7 +24,7 @@ export const projects: Project[] = [
       "An end-to-end encrypted personal finance app for iOS and Android. It tracks transactions, budgets, savings goals and debts, and the server only ever stores ciphertext.",
     categories: ["Mobile Applications", "Backend and APIs"],
     stack: ["Flutter", "Dart", "Riverpod", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic"],
-    status: "In development, preparing for store release",
+    status: "Preparing for store release, submitted to App Store review",
     device: "phone",
     screenshots: [
       img("penny", "01_overview.png", "Penny overview screen with total balance, budgets and recent transactions"),
@@ -211,6 +211,7 @@ export const projects: Project[] = [
       img("pokedatabase", "04-types.png", "Pokédatabase types page"),
       img("pokedatabase", "05-moves.png", "Pokédatabase moves table with filters"),
       img("pokedatabase", "06-rankings.png", "Pokédatabase competitive rankings by base stats"),
+      img("pokedatabase", "07-evolution.png", "Pokédatabase evolution chain for Bulbasaur with the level needed for each step"),
     ],
     sourceUrl: "https://github.com/philquake/PokeDatabase",
     featured: true,
@@ -236,7 +237,7 @@ export const projects: Project[] = [
       ],
       features: [
         "Pokédex listing with search by name and region and type filters",
-        "Detail pages with types, base stats, type defenses, evolution chain, moves, encounters and alternate forms (regional variants, Megas, Gigantamax)",
+        "Detail pages with types, base stats, type defenses, evolution chain with the level, item, trade or other requirement for each step, moves, encounters and alternate forms (regional variants, Megas, Gigantamax)",
         "Browse pages for types, regions, abilities, moves, items and competitive rankings with speed tiers",
         "Shareable comparison of two to four Pokémon: stats, weaknesses and shared moves",
         "Anonymous, shareable team builder with defensive weaknesses, move-type coverage and coverage suggestions",
@@ -259,6 +260,278 @@ export const projects: Project[] = [
         "Writing tests alongside features made it safe to restructure the data layer.",
         "Long-running work belongs in a command or background job, not in a request.",
       ],
+    },
+  },
+  {
+    slug: "fitpass",
+    name: "FitPass",
+    tagline: "Fitness tracking application",
+    description:
+      "A fitness tracker for iOS and Android with training programmes, guided workouts, your own routines, progress charts and accounts that sync your workout log.",
+    categories: ["Mobile Applications", "Backend and APIs"],
+    stack: ["Flutter", "Dart", "FastAPI", "SQLAlchemy", "PostgreSQL", "SQLite"],
+    status: "Paused, not yet released",
+    device: "phone",
+    screenshots: [
+      img("fitpass", "01-workouts.png", "FitPass workouts screen with categories and suggested programmes"),
+      img("fitpass", "02-plan.png", "FitPass weekly plan with completed and missed workouts"),
+      img("fitpass", "03-exercises.png", "FitPass searchable exercise library"),
+      img("fitpass", "04-profile.png", "FitPass profile with body weight and training volume chart"),
+      img("fitpass", "05-settings.png", "FitPass settings for appearance, workout mode, rest timer and units"),
+    ],
+    featured: false,
+    caseStudy: {
+      overview:
+        "FitPass pairs a Flutter app with a FastAPI backend. Logging and a set of free plans cost nothing, and the full programme library and adaptive plans are a subscription.",
+      problem:
+        "Logging a workout should be quick in the gym, and a training plan should respond to what you actually lifted, including the sessions you missed.",
+      objectives: [
+        "Make logging a set fast, with last time's numbers already filled in",
+        "Offer ready-made programmes and let people build their own routines",
+        "Show progress over time",
+        "Back up the workout log to an account",
+      ],
+      solution:
+        "Workouts run guided, one set at a time with a rest timer, or as a quick log. Next-weight targets, deloads and exercise swaps are worked out on the phone from the workout log, and the server checks purchases before unlocking premium features.",
+      architecture: [
+        "Flutter client for iOS and Android with Riverpod and ChangeNotifier services",
+        "FastAPI backend with SQLAlchemy, using SQLite locally and PostgreSQL in production",
+        "Google or email sign-in, with password reset by emailed code",
+        "Premium purchases confirmed with Google Play on the server",
+        "GitHub Actions runs analysis and tests",
+      ],
+      features: [
+        "Programme library and a bundled exercise database with detail pages",
+        "Guided and quick-log workout modes",
+        "Routines that repeat weekly, planned workouts and local reminders",
+        "Adaptive plans: next-weight targets, deloads, moving missed workouts and exercise swaps",
+        "Week streak, personal records, strength and volume charts and body weight",
+        "Workout log sync, account deletion and CSV export",
+      ],
+      challenges: [
+        {
+          challenge: "A plan that adapts should not need a smart server.",
+          solution:
+            "Targets, deloads and swaps are calculated on the phone from the workout log, so almost nothing new has to be stored.",
+        },
+        {
+          challenge: "A subscription cannot be trusted to the app alone.",
+          solution: "The server asks Google Play about each purchase before treating an account as premium.",
+        },
+      ],
+      lessons: [
+        "Offering a quick mode beside a guided one serves people who train differently without splitting the data.",
+        "Deriving advice from the log keeps the data model small.",
+      ],
+    },
+  },
+  {
+    slug: "run-coach",
+    name: "Run Coach",
+    tagline: "Local race training coach",
+    description:
+      "A private half-marathon training coach that runs on your own computer, with an adaptive plan, nutrition and sleep targets, race readiness and an optional local AI coach.",
+    categories: ["Web Applications", "Database Projects"],
+    stack: ["Python", "Flask", "SQLite", "JavaScript", "Ollama"],
+    status: "Working personal tool, open source",
+    device: "desktop",
+    screenshots: [
+      img("run-coach", "01-dashboard.png", "Run Coach dashboard with race countdown, mileage and readiness, using demo data"),
+      img("run-coach", "02-plan.png", "Run Coach weekly training plan with distances and paces"),
+      img("run-coach", "03-nutrition.png", "Run Coach daily nutrition targets and meal timing"),
+      img("run-coach", "04-race.png", "Run Coach race readiness score with the evidence behind it"),
+    ],
+    sourceUrl: "https://github.com/philquake/RunBwoy",
+    featured: false,
+    caseStudy: {
+      overview:
+        "Run Coach is a single-user Flask application over SQLite: no login, no cloud and no tracking. Runs, weight, sleep and food logs stay in one folder on the computer. Screenshots use made-up demo data.",
+      problem:
+        "Most training apps want an account, a subscription and your data, and can promise more than is safe or realistic.",
+      objectives: [
+        "Rebuild the training plan from what has actually been run",
+        "Keep all personal data on the user's own computer",
+        "Say how confident each estimate is and what it is based on",
+        "Add an AI coach that cannot invent numbers or change the plan",
+      ],
+      solution:
+        "Every calculation is a plain Python function with no database or network. Plan changes are proposed and only saved when confirmed, and the optional AI coach runs locally through Ollama.",
+      architecture: [
+        "A small Flask API over SQLite",
+        "A calculation engine of plain functions, tested on its own",
+        "Plain HTML, CSS and JavaScript with no build step",
+        "A local Ollama model that answers from the user's figures and a library of notes",
+      ],
+      features: [
+        "Adaptive four-day running plan with pace, duration and effort for every run",
+        "Projected half-marathon time and training paces",
+        "Daily nutrition, water and sleep targets",
+        "Race readiness score with confidence and missing evidence",
+        "Import of GPX files and Strava screenshots",
+        "Google Calendar export or sync",
+      ],
+      challenges: [
+        {
+          challenge: "Small local models make mistakes.",
+          solution:
+            "Numbers come from code and are handed to the model to quote, and it can only propose plan changes for the user to confirm.",
+        },
+        {
+          challenge: "Advice about pain or illness must not depend on a model's wording.",
+          solution: "Warning symptoms get fixed messages that tell the user to get medical help.",
+        },
+      ],
+      lessons: [
+        "Keeping calculations separate from storage and the model makes them easy to test.",
+        "Being honest about estimates is a design feature.",
+      ],
+    },
+  },
+  {
+    slug: "garden",
+    name: "Garden",
+    tagline: "Habit tracker that grows plants",
+    description:
+      "A habit tracker where every habit grows its own plant. Streaks forgive a couple of slips a month, plants never die, and the data stays on the phone.",
+    categories: ["Mobile Applications"],
+    stack: ["Flutter", "Dart", "Riverpod", "SQLite"],
+    status: "Paused, device testing still to do",
+    device: "phone",
+    screenshots: [
+      img("garden", "01-home.png", "Garden home screen with today's progress and a plant for each habit"),
+      img("garden", "02-habit.png", "Garden habit detail with score and history charts"),
+      img("garden", "03-new-habit.png", "Garden new habit screen with a choice of plants"),
+    ],
+    sourceUrl: "https://github.com/philquake/Garden",
+    featured: false,
+    caseStudy: {
+      overview:
+        "Garden is a Flutter app with no accounts: logging a habit grows its plant stage by stage until the habit is formed. Screenshots use sample habits.",
+      problem: "Many habit trackers reset everything after one missed day, which makes it easy to give up.",
+      objectives: [
+        "Make progress visible and encouraging",
+        "Forgive an occasional missed day",
+        "Work without an account or a server",
+      ],
+      solution:
+        "Daily and weekday habits get two free misses a month, applied automatically, and a habit counts as formed after 66 done or forgiven days.",
+      architecture: [
+        "Pure rules for schedules, streaks and scoring with no Flutter dependency",
+        "SQLite store for habits and completions",
+        "Riverpod providers and a garden controller",
+        "Charts drawn in code, with unit and widget tests",
+      ],
+      features: [
+        "Yes or no habits and number habits",
+        "Daily, times-a-week or fixed-weekday schedules",
+        "Thirty plants with five growth stages each",
+        "Score and history charts, and an editable calendar",
+        "Optional reminders, light and dark themes",
+        "CSV export and a restorable backup file",
+      ],
+      challenges: [
+        {
+          challenge: "Streak rules get complicated quickly.",
+          solution: "All of them live in one layer of pure Dart that can be tested without a device.",
+        },
+      ],
+      lessons: ["Separating rules from screens made it safe to redesign the interface."],
+    },
+  },
+  {
+    slug: "tower-tide",
+    name: "Tower Tide",
+    tagline: "Mobile stacking game",
+    description:
+      "A one-tap stacking game for Android: drop sliding blocks to build a tower while the tide rises, and make perfect drops to push the water back down.",
+    categories: ["Mobile Applications"],
+    stack: ["Unity", "C#", "Google AdMob"],
+    status: "Not yet released, tested on an Android emulator",
+    device: "phone",
+    screenshots: [
+      img("tower-tide", "01-title.png", "Tower Tide title screen"),
+      img("tower-tide", "02-streak.png", "Tower Tide run with a streak of perfect drops"),
+      img("tower-tide", "03-high.png", "Tower Tide tall tower under a starry sky"),
+      img("tower-tide", "04-danger.png", "Tower Tide warning as the water nears the top block"),
+      img("tower-tide", "05-drowned.png", "Tower Tide game over screen"),
+    ],
+    featured: false,
+    caseStudy: {
+      overview:
+        "Tower Tide is a Unity game built entirely in code: the screens, sprites, particles and sounds are generated at runtime, with no art or audio files.",
+      problem: "A tap-to-stack game needs a reason to hurry. A rising tide adds one.",
+      objectives: [
+        "A game that can be learned in one tap",
+        "Build all visuals and sound from code",
+        "Cover the full game loop with automated tests",
+      ],
+      solution:
+        "Overhang is cut off each drop, perfect drops lower the water, and the run ends when the tide covers the top block.",
+      architecture: [
+        "Unity project in C# that builds its scene at runtime",
+        "Separate files for the game loop, interface, effects, themes and ads",
+        "EditMode tests for the rules and a PlayMode test that plays the whole loop",
+        "Menu commands that build the Android packages",
+      ],
+      features: [
+        "Five unlockable looks",
+        "Sky that changes as the tower climbs",
+        "Pause, revive, settings and vibration",
+        "Rewarded and interstitial ads with limits on how often they appear, and a consent form",
+      ],
+      challenges: [
+        {
+          challenge: "Ads can easily ruin a short game.",
+          solution:
+            "Interstitials appear only between runs, at most every third run and never in the first two.",
+        },
+      ],
+      lessons: ["An automated play-through that saves screenshots is a cheap way to check every screen."],
+    },
+  },
+  {
+    slug: "tv-home",
+    name: "TV Home",
+    tagline: "Launcher for LG smart TVs",
+    description:
+      "An Apple TV style launcher for LG webOS televisions, written as a single HTML page with no build step and controlled with the TV remote.",
+    categories: ["Web Applications"],
+    stack: ["HTML", "CSS", "JavaScript", "webOS", "TMDB API"],
+    status: "Completed",
+    device: "desktop",
+    screenshots: [img("tv-home", "01-home.png", "TV Home launcher with app tiles and a row of sample posters")],
+    sourceUrl: "https://github.com/philquake/tv-home",
+    featured: false,
+    caseStudy: {
+      overview:
+        "TV Home is a launcher app for LG webOS TVs with a rotating banner, app tiles and poster rows. The screenshot shows its sample artwork.",
+      problem: "The goal was a calmer, poster-led home screen on an LG television, using the ordinary remote.",
+      objectives: [
+        "Show popular titles for each streaming service by country",
+        "Work fully with remote arrows, OK and Back",
+        "Stay a single page with no build step",
+      ],
+      solution:
+        "One HTML page draws the banner, tiles and rows from TMDB data, and saves the tile order on the TV. Without an API key it uses placeholder titles.",
+      architecture: [
+        "A single HTML page with its own styles and script",
+        "TMDB API for posters and availability, with data from JustWatch",
+        "Packaged and installed through LG's Developer Mode tools",
+      ],
+      features: [
+        "Rotating banner and poster rows",
+        "Ten app tiles with a reorder mode",
+        "Search and a trending row",
+        "Magic Remote pointer support",
+      ],
+      challenges: [
+        {
+          challenge: "A TV that is not rooted limits what a launcher can do.",
+          solution:
+            "It runs as an ordinary app: it cannot replace the Home button, and a poster opens the service's app instead of that title. Both limits are documented.",
+        },
+      ],
+      lessons: ["Designing for a remote makes focus and spacing the main part of the interface."],
     },
   },
   {
