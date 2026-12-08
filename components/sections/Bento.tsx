@@ -89,6 +89,7 @@ export function Bento() {
         <ProjectCover project={lead} priority />
         <h2 className="text-xl font-semibold tracking-tight">{lead.name}</h2>
         <p className="text-sm text-muted">{lead.tagline}</p>
+        <p className="text-sm text-muted">{lead.description}</p>
         <ul className="mt-auto flex flex-wrap gap-2">
           {lead.stack.slice(0, 3).map((t) => (
             <li key={t}>
@@ -101,6 +102,7 @@ export function Bento() {
       {others.map((p) => (
         <Card key={p.slug} href={`/projects/${p.slug}`} span="md:col-span-3" glare>
           <Label>Project · {p.categories[0]}</Label>
+          <ProjectCover project={p} />
           <h2 className="text-xl font-semibold tracking-tight">{p.name}</h2>
           <p className="text-sm text-muted">{p.description}</p>
           <ul className="mt-auto flex flex-wrap gap-2 pt-2">
