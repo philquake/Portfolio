@@ -23,7 +23,7 @@ export default async function Project({ params }: PageProps<"/demos/bluestone-bu
         <div className="relative aspect-[3/2]">
           <Image src={project.cover} alt={project.alt} fill preload sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
         </div>
-        <aside className="h-fit border-t-4 border-[#f4d412] bg-[#f3f5f8] p-6">
+        <aside className="h-fit border-t-4 border-[#ea580c] bg-[#f1f5f9] p-6">
           <dl className="space-y-4">
             <div>
               <dt className="text-sm text-[#4b5563]">Type</dt>
@@ -43,7 +43,7 @@ export default async function Project({ params }: PageProps<"/demos/bluestone-bu
             </div>
           </dl>
           <p className="mt-5 text-sm text-[#4b5563]">A sample project with a stock photo, not work that was carried out.</p>
-          <Link href={`${company.base}/projects`} className={`${display} mt-3 inline-flex min-h-11 items-center text-lg text-[#0b1f38] underline`}>
+          <Link href={`${company.base}/projects`} className={`${display} mt-3 inline-flex min-h-11 items-center text-lg text-[#334155] underline`}>
             All projects
           </Link>
         </aside>

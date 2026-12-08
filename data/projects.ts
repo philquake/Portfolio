@@ -609,7 +609,7 @@ export const projects: Project[] = [
         "Keep a quote request one tap away on every page",
       ],
       solution:
-        "A bold navy and yellow design with large photography, numbered services, a project gallery filtered by type, a process outline, common questions and a quote form.",
+        "A bold slate grey and safety orange design with large photography, numbered services, a project gallery filtered by type, a process outline, common questions and a quote form.",
       architecture: [
         "Statically generated Next.js App Router pages, with services, projects and FAQs in a typed data file",
         "Tailwind CSS for layout and responsive behaviour",

@@ -14,7 +14,7 @@ export default function Projects() {
           id="category"
           label="Filter projects by type"
           options={categories.map((c) => [c, c] as const)}
-          barClass="flex flex-wrap gap-x-7 border-b border-[#dde3ec] text-sm font-bold uppercase tracking-wide text-[#0b1f38]"
+          barClass="flex flex-wrap gap-x-7 border-b border-[#e2e8f0] text-sm font-bold uppercase tracking-wide text-[#334155]"
         >
           <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (

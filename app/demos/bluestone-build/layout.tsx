@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 
 export default function BuildLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${condensed.variable} flex flex-1 flex-col bg-white text-[#1f2937] [--accent:#8a6d00]`}>
-      <a href="#content" className="sr-only focus:not-sr-only focus:block focus:bg-white focus:p-3 focus:font-semibold focus:text-[#0b1f38]">
+    <div className={`${condensed.variable} flex flex-1 flex-col bg-white text-[#1f2937] [--accent:#c2410c]`}>
+      <a href="#content" className="sr-only focus:not-sr-only focus:block focus:bg-white focus:p-3 focus:font-semibold focus:text-[#334155]">
         Skip to content
       </a>
-      <div className="bg-[#081729] text-xs text-white">
+      <div className="bg-[#1e293b] text-xs text-white">
         <div className={`${wrap} flex flex-wrap items-center gap-x-6 gap-y-1 py-2`}>
           <span className="flex items-center gap-2">
             <Phone className="size-3.5" aria-hidden="true" /> {company.phone}
@@ -32,14 +32,14 @@ export default function BuildLayout({ children }: { children: React.ReactNode })
         </div>
       </div>
 
-      <header className="relative bg-[#0b1f38] text-white [--accent:#f4d412]">
+      <header className="relative bg-[#334155] text-white [--accent:#fdba74]">
         <div className={`${wrap} flex items-center justify-between gap-4 py-3`}>
           <Link href={company.base} className={`${display} text-2xl leading-none`}>
-            Bluestone <span className="block text-sm text-[#f4d412]">Build &amp; Maintain</span>
+            Bluestone <span className="block text-sm text-[#fdba74]">Build &amp; Maintain</span>
           </Link>
           <div className="flex items-center gap-4 text-sm font-semibold lg:gap-8">
             <div className="order-2 lg:order-1">
-              <DemoNav label={company.name} base={company.base} items={nav} panelClass="bg-[#0b1f38]" />
+              <DemoNav label={company.name} base={company.base} items={nav} panelClass="bg-[#334155]" />
             </div>
             <Link href={`${company.base}/quote`} className={`${button} order-1 lg:order-2`}>
               Get a quote
@@ -50,7 +50,7 @@ export default function BuildLayout({ children }: { children: React.ReactNode })
 
       <main id="content" className="flex-1">{children}</main>
 
-      <footer className="bg-[#081729] text-sm text-[#c9d4e4] [--accent:#f4d412]">
+      <footer className="bg-[#1e293b] text-sm text-[#cbd5e1] [--accent:#fdba74]">
         <div className={`${wrap} grid gap-10 py-14 md:grid-cols-3`}>
           <div>
             <p className={`${display} text-xl text-white`}>{company.name}</p>

@@ -23,8 +23,8 @@ export default function Quote() {
             { name: "details", label: "About the job", type: "textarea", required: true },
           ]}
         />
-        <aside className="h-fit space-y-4 border-t-4 border-[#f4d412] bg-[#f3f5f8] p-6">
-          <h2 className={`${display} text-2xl text-[#0b1f38]`}>Contact us</h2>
+        <aside className="h-fit space-y-4 border-t-4 border-[#ea580c] bg-[#f1f5f9] p-6">
+          <h2 className={`${display} text-2xl text-[#334155]`}>Contact us</h2>
           <p>{company.phone}</p>
           <p className="break-all">{company.email}</p>
           <p>{company.address}</p>
