@@ -8,7 +8,7 @@ import { cn, container } from "@/lib/utils";
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
-      <nav aria-label="Main" className={cn(container, "relative flex h-16 items-center justify-between")}>
+      <nav aria-label="Main" className={cn(container, "relative flex h-16 max-w-none items-center justify-between")}>
         <Link href="/" className="font-mono text-sm font-medium tracking-tight">
           {site.name.toLowerCase().replace(" ", ".")}
           <span className="text-accent">/</span>

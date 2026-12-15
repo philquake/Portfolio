@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactCta } from "@/components/sections/HomeSections";
-import { PageHeader, Section } from "@/components/ui/Section";
+import { num, PageHeader, Section, Split } from "@/components/ui/Section";
 import { site } from "@/data/site";
 import { exploring, skills } from "@/data/skills";
 
@@ -42,60 +42,56 @@ export default function AboutPage() {
     <>
       <PageHeader label="About" title={`I'm ${site.name}, a software developer who builds complete digital products.`} intro={site.bio} />
 
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
-          <div className="space-y-5 text-lg text-muted">
-            <p>
-              I take projects from the first idea through to deployment: planning the features, designing the database,
-              building the backend and API, creating the interface and putting it live.
-            </p>
-            <p>
-              I also tutor IT and CAPE Computer Science online. You can find the details on the{" "}
-              <Link href="/tutoring" className="text-accent underline-offset-4 hover:underline">
-                tutoring page
-              </Link>
-              .
-            </p>
-            <p>
-              Penny, a personal finance app, pairs a Flutter client with a FastAPI backend and end-to-end encryption.
-              CXC Platform is a Django learning site with lessons, quizzes and progress tracking. Each one meant solving
-              the whole problem, not one layer of it.
-            </p>
-          </div>
-          <div>
+      <Split
+        rail={
+          <>
             {site.profileImage && (
-              <Image
-                src={site.profileImage}
-                alt={site.name}
-                width={480}
-                height={480}
-                className="mb-6 aspect-square w-full max-w-xs rounded-md border border-line object-cover"
-              />
+              <Image src={site.profileImage} alt={site.name} width={480} height={480} className="mb-6 aspect-square w-full max-w-xs rounded-md border border-line object-cover" />
             )}
-            <dl className="space-y-3 border-l border-line pl-5 text-sm">
+            <dl className="space-y-5 text-sm">
               <div>
-                <dt className="font-mono text-xs text-accent">Status</dt>
+                <dt className="font-mono text-xs uppercase tracking-widest text-accent">Status</dt>
                 <dd className="mt-1">{site.availability}</dd>
               </div>
               {site.location && (
                 <div>
-                  <dt className="font-mono text-xs text-accent">Location</dt>
+                  <dt className="font-mono text-xs uppercase tracking-widest text-accent">Location</dt>
                   <dd className="mt-1">{site.location}</dd>
                 </div>
               )}
               <div>
-                <dt className="font-mono text-xs text-accent">Core stack</dt>
+                <dt className="font-mono text-xs uppercase tracking-widest text-accent">Core stack</dt>
                 <dd className="mt-1 text-muted">{skills.flatMap((g) => g.items.slice(0, 2)).join(", ")}</dd>
               </div>
             </dl>
-          </div>
+          </>
+        }
+      >
+        <div className="max-w-3xl space-y-5 text-lg text-muted sm:text-xl">
+          <p>
+            I take projects from the first idea through to deployment: planning the features, designing the database,
+            building the backend and API, creating the interface and putting it live.
+          </p>
+          <p>
+            I also tutor IT and CAPE Computer Science online. You can find the details on the{" "}
+            <Link href="/tutoring" className="text-accent underline-offset-4 hover:underline">
+              tutoring page
+            </Link>
+            .
+          </p>
+          <p>
+            Penny, a personal finance app, pairs a Flutter client with a FastAPI backend and end-to-end encryption. CXC
+            Platform is a Django learning site with lessons, quizzes and progress tracking. Each one meant solving the
+            whole problem, not one layer of it.
+          </p>
         </div>
-      </Section>
+      </Split>
 
       <Section label="How I work" title="Background and approach">
         <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
-          {blocks.map((block) => (
-            <div key={block.title}>
+          {blocks.map((block, i) => (
+            <div key={block.title} className="border-t border-line pt-4">
+              <p className="mb-2 font-mono text-xs text-muted">{num(i)}</p>
               <h3 className="text-lg font-semibold">{block.title}</h3>
               <p className="mt-2 text-muted">{block.text}</p>
             </div>

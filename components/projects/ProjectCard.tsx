@@ -2,14 +2,13 @@ import { ArrowRight, ImageIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import GlareHover from "@/components/ui/GlareHover";
-import { ButtonLink } from "@/components/ui/Button";
 import { GitHubIcon } from "@/components/ui/icons";
-import { Tag } from "@/components/ui/Section";
+import { num, Tag } from "@/components/ui/Section";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
 
-/** 16:10 cover: one desktop screenshot, three phone screenshots, or a placeholder. */
-export function ProjectCover({ project, priority }: { project: Project; priority?: boolean }) {
+/** 16:10 cover: one desktop screenshot, three phone screenshots, or a placeholder. `sizes` is for the desktop shot. */
+export function ProjectCover({ project, priority, sizes }: { project: Project; priority?: boolean; sizes?: string }) {
   const frame = "relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface";
   const shots = project.screenshots;
 
@@ -47,7 +46,7 @@ export function ProjectCover({ project, priority }: { project: Project; priority
         src={shots[0].src}
         alt={shots[0].alt}
         fill
-        sizes="(min-width: 768px) 560px, 100vw"
+        sizes={sizes ?? "(min-width: 768px) 560px, 100vw"}
         priority={priority}
         className="object-cover object-top"
       />
@@ -55,22 +54,25 @@ export function ProjectCover({ project, priority }: { project: Project; priority
   );
 }
 
-export function ProjectCard({ project, wide }: { project: Project; wide?: boolean }) {
+export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const href = `/projects/${project.slug}`;
   return (
-    <article className={cn("group flex flex-col gap-6", wide && "md:col-span-2 md:grid md:grid-cols-2 md:items-center md:gap-10")}>
-      <Link href={href} tabIndex={-1} aria-hidden="true" className="block transition-opacity group-hover:opacity-90">
+    <article className="group flex flex-col gap-5">
+      <Link href={href} tabIndex={-1} aria-hidden="true" className="block bg-gradient-to-b from-bg to-surface">
         <GlareHover width="100%" borderRadius="6px" glareColor="var(--accent)" glareOpacity={0.35}>
-          <ProjectCover project={project} priority={wide} />
+          <ProjectCover project={project} />
         </GlareHover>
       </Link>
-      <div>
-        <p className="font-mono text-xs text-accent">{project.categories.join(" · ")}</p>
-        <h3 className="mt-2 text-xl font-semibold tracking-tight">
+      <div className="flex grow flex-col border-t border-line pt-4">
+        <p className="flex gap-4 font-mono text-xs uppercase tracking-widest">
+          <span className="text-muted">{num(index)}</span>
+          <span className="text-accent">{project.categories.join(" · ")}</span>
+        </p>
+        <h2 className="mt-3 text-2xl font-semibold tracking-tight">
           <Link href={href} className="hover:text-accent">
             {project.name}
           </Link>
-        </h3>
+        </h2>
         <p className="text-sm text-muted">{project.tagline}</p>
         <p className="mt-3 text-muted">{project.description}</p>
         <ul className="mt-4 flex flex-wrap gap-2">
@@ -80,14 +82,14 @@ export function ProjectCard({ project, wide }: { project: Project; wide?: boolea
             </li>
           ))}
         </ul>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <ButtonLink href={href} variant="secondary">
+        <div className="mt-auto flex flex-wrap gap-6 pt-4">
+          <Link href={href} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">
             View Project <ArrowRight className="size-4" aria-hidden="true" />
-          </ButtonLink>
+          </Link>
           {project.sourceUrl && (
-            <ButtonLink href={project.sourceUrl} variant="ghost">
+            <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-fg">
               <GitHubIcon className="size-4" /> View Source
-            </ButtonLink>
+            </a>
           )}
         </div>
       </div>

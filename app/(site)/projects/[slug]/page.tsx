@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +8,7 @@ import { ProjectCover } from "@/components/projects/ProjectCard";
 import { ContactCta } from "@/components/sections/HomeSections";
 import { ButtonLink } from "@/components/ui/Button";
 import { GitHubIcon } from "@/components/ui/icons";
-import { Tag } from "@/components/ui/Section";
+import { Label, num, Split, Tag } from "@/components/ui/Section";
 import { getProject, projects } from "@/data/projects";
 import { cn, container } from "@/lib/utils";
 
@@ -25,9 +25,11 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   };
 }
 
+const arrow = "inline-flex size-11 items-center justify-center rounded-md border border-line hover:border-accent";
+
 const Block = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="grid gap-4 border-t border-line py-10 md:grid-cols-[14rem_1fr] md:gap-10">
-    <h2 className="font-mono text-sm text-accent">{title}</h2>
+  <section className="grid gap-4 border-t border-line py-10 md:grid-cols-[14rem_1fr] md:gap-10 lg:grid-cols-[20rem_1fr] lg:gap-16">
+    <h2 className="font-mono text-xs uppercase tracking-widest text-accent">{title}</h2>
     <div className="max-w-2xl text-muted">{children}</div>
   </section>
 );
@@ -49,39 +51,62 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const cs = project.caseStudy;
   const phone = project.device === "phone";
 
+  const at = projects.findIndex((p) => p.slug === project.slug);
+  const prev = projects[(at - 1 + projects.length) % projects.length];
+  const next = projects[(at + 1) % projects.length];
+
   return (
     <>
-      <article className={cn(container, "pb-24 pt-12 sm:pt-16")}>
-        <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
-          <ArrowLeft className="size-4" aria-hidden="true" /> All projects
-        </Link>
-
-        <header className="rise mt-8 grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="font-mono text-sm text-accent">{project.categories.join(" · ")}</p>
-            <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{project.name}</h1>
-            <p className="mt-2 text-lg text-muted">{project.tagline}</p>
-            <p className="mt-5 text-muted">{project.description}</p>
-            <p className="mt-5 text-sm">
-              <span className="text-muted">Status:</span> {project.status}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {project.liveUrl && (
-                <ButtonLink href={project.liveUrl}>
-                  View live demonstration <ExternalLink className="size-4" aria-hidden="true" />
-                </ButtonLink>
+      <article>
+        <Split
+          railFirst
+          rail={
+            <div className="rise flex h-full flex-col justify-center gap-4">
+              <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 self-start text-sm text-muted hover:text-fg">
+                <ArrowLeft className="size-4" aria-hidden="true" /> All projects
+              </Link>
+              <Label>{project.categories.join(" · ")}</Label>
+              <h1 className="text-4xl font-semibold tracking-tight">{project.name}</h1>
+              <p className="text-lg text-muted">{project.tagline}</p>
+              <p className="border-y border-line py-3 text-sm">
+                <span className="text-muted">Status:</span> {project.status}
+              </p>
+              <p className="font-mono text-xs text-muted">{project.stack.join(" · ")}</p>
+              {(project.liveUrl || project.sourceUrl) && (
+                <div className="flex flex-wrap gap-3">
+                  {project.liveUrl && (
+                    <ButtonLink href={project.liveUrl}>
+                      View live demonstration <ExternalLink className="size-4" aria-hidden="true" />
+                    </ButtonLink>
+                  )}
+                  {project.sourceUrl && (
+                    <ButtonLink href={project.sourceUrl} variant="secondary">
+                      <GitHubIcon className="size-4" /> View source
+                    </ButtonLink>
+                  )}
+                </div>
               )}
-              {project.sourceUrl && (
-                <ButtonLink href={project.sourceUrl} variant="secondary">
-                  <GitHubIcon className="size-4" /> View source
-                </ButtonLink>
-              )}
+              <nav aria-label="Other projects" className="mt-2 flex gap-2">
+                <Link href={`/projects/${prev.slug}`} aria-label={`Previous project: ${prev.name}`} className={arrow}>
+                  <ArrowLeft className="size-4" aria-hidden="true" />
+                </Link>
+                <Link href={`/projects/${next.slug}`} aria-label={`Next project: ${next.name}`} className={arrow}>
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <span className="ml-auto self-center font-mono text-sm text-muted">
+                  {num(at)} / {num(projects.length - 1)}
+                </span>
+              </nav>
             </div>
+          }
+        >
+          <div className="mx-auto max-w-3xl">
+            <ProjectCover project={project} priority />
           </div>
-          <ProjectCover project={project} priority />
-        </header>
+          <p className="mx-auto mt-8 max-w-3xl text-lg text-muted">{project.description}</p>
+        </Split>
 
-        <div className="mt-16">
+        <div className={cn(container, "[&>section:first-child]:border-t-0")}>
           <Block title="Overview">{cs.overview}</Block>
           <Block title="Problem or opportunity">{cs.problem}</Block>
           <Block title="Objectives">
@@ -116,12 +141,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <Block title="Lessons learned">
             <List items={cs.lessons} />
           </Block>
-        </div>
 
         {project.screenshots.length > 0 && (
           <section className="border-t border-line py-10">
-            <h2 className="font-mono text-sm text-accent">Screenshots</h2>
-            <div className={cn("mt-8 overflow-hidden rounded-xl border border-line bg-surface", phone ? "h-[480px]" : "h-[440px]")}>
+            <h2 className="font-mono text-xs uppercase tracking-widest text-accent">Screenshots</h2>
+            <div className={cn("mt-8 overflow-hidden rounded-md border border-line bg-gradient-to-b from-bg to-surface", phone ? "h-[480px]" : "h-[440px]")}>
               <DepthCarousel
                 label={`${project.name} screenshots`}
                 items={project.screenshots.map((s) => ({ image: s.src, alt: s.alt }))}
@@ -138,6 +162,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             </div>
           </section>
         )}
+        </div>
       </article>
       <ContactCta />
     </>

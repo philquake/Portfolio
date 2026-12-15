@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeader } from "@/components/ui/Section";
+import { num, PageHeader, Section } from "@/components/ui/Section";
 import { getPosts } from "@/lib/blog";
 import { cn, container } from "@/lib/utils";
 
@@ -28,36 +28,35 @@ export default function BlogPage() {
         title="Notes from building software"
         intro="Technical write-ups and lessons learned from the projects I work on."
       />
-      <div className={cn(container, "pb-24")}>
-        <ul aria-label="Topics" className="flex flex-wrap gap-2">
+      <Section label="Topics">
+        <ul aria-label="Topics" className="flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs uppercase tracking-widest text-muted">
           {blogCategories.map((category) => (
-            <li key={category} className="rounded border border-line px-3 py-1 text-sm text-muted">
-              {category}
-            </li>
+            <li key={category}>{category}</li>
           ))}
         </ul>
-        <ul className="mt-12">
-          {posts.map((post) => (
-            <li key={post.slug} className="border-t border-line py-8">
-              <article className="grid gap-3 md:grid-cols-[14rem_1fr] md:gap-10">
-                <p className="font-mono text-xs text-muted">
-                  <span className="text-accent">{post.category}</span>
-                  <br />
-                  {post.draft ? "Draft" : post.date} · {post.readingTime}
-                </p>
-                <div>
-                  <h2 className="text-xl font-semibold tracking-tight">
-                    <Link href={`/blog/${post.slug}`} className="hover:text-accent">
-                      {post.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-2 max-w-2xl text-muted">{post.excerpt}</p>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
-      </div>
+      </Section>
+      <ul>
+        {posts.map((post, i) => (
+          <li key={post.slug} className="border-b border-line py-10">
+            <article className={cn(container, "grid gap-3 lg:grid-cols-[20rem_1fr] lg:gap-16")}>
+              <p className="font-mono text-xs uppercase tracking-widest text-muted">
+                <span className="mb-2 block text-2xl">{num(i)}</span>
+                <span className="text-accent">{post.category}</span>
+                <br />
+                {post.draft ? "Draft" : post.date} · {post.readingTime}
+              </p>
+              <div>
+                <h2 className="max-w-3xl text-2xl font-semibold tracking-tight sm:text-3xl">
+                  <Link href={`/blog/${post.slug}`} className="hover:text-accent">
+                    {post.title}
+                  </Link>
+                </h2>
+                <p className="mt-3 max-w-2xl text-muted">{post.excerpt}</p>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

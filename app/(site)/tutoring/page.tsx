@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHeader, Section } from "@/components/ui/Section";
 import { tutoring } from "@/data/services";
-import { cn, container } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Tutoring",
@@ -40,19 +39,11 @@ export default function TutoringPage() {
         </div>
       </Section>
 
-      <section id="enquiry" className="scroll-mt-16 border-t border-line bg-surface py-20 sm:py-24">
-        <div className={cn(container, "grid gap-12 lg:grid-cols-[1fr_1.4fr]")}>
-          <div>
-            <p className="font-mono text-sm text-accent">Tutoring enquiry</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Ask about lessons</h2>
-            <p className="mt-4 text-muted">
-              Tell me what you are studying and what you want to get better at. Beginners are welcome, and lessons are
-              online.
-            </p>
-          </div>
+      <Section id="enquiry" label="Tutoring enquiry" title="Ask about lessons" intro="Tell me what you are studying and what you want to get better at. Beginners are welcome, and lessons are online.">
+        <div className="max-w-3xl">
           <ContactForm variant="tutoring" />
         </div>
-      </section>
+      </Section>
     </>
   );
 }
