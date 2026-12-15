@@ -19,7 +19,7 @@ export default function ProjectsPage() {
         title="Things I have built"
         intro="Each project has a case study covering the problem, the architecture and what I learned building it."
       />
-      <div className={cn(container, "pb-24")}>
+      <div className={cn(container, "border-b border-line py-12")}>
         <ProjectFilter projects={projects} categories={categories} />
       </div>
       <ContactCta />

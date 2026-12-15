@@ -44,10 +44,7 @@ The forms post to `app/api/contact/route.ts`, which sends email through [Resend]
 
 ## Deploying
 
-The site needs a host that runs Next.js server routes (for the contact form). Both of these have free plans:
-
-- **Vercel**: import the GitHub repository; no configuration needed.
-- **Cloudflare Workers**: use the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare).
+The site runs on Cloudflare Workers through the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare). Cloudflare Workers Builds builds `main` on every push.
 
 Set `NEXT_PUBLIC_SITE_URL` to the live address, plus the contact form variables, in the host's environment settings.
 

@@ -12,14 +12,14 @@ const isActive = (pathname: string, href: string) => (href === "/" ? pathname ==
 export function DesktopNav() {
   const pathname = usePathname();
   return (
-    <ul className="hidden items-center gap-1 md:flex">
+    <ul className="hidden items-center gap-1 lg:flex">
       {navigation.map(({ label, href }) => (
         <li key={href}>
           <Link
             href={href}
             aria-current={isActive(pathname, href) ? "page" : undefined}
             className={cn(
-              "rounded-md px-3 py-2 text-sm transition-colors hover:text-fg",
+              "rounded-md px-3 py-2 font-mono text-xs uppercase tracking-widest transition-colors hover:text-fg",
               isActive(pathname, href) ? "text-fg" : "text-muted",
             )}
           >
@@ -35,7 +35,7 @@ export function MobileNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-expanded={open}
