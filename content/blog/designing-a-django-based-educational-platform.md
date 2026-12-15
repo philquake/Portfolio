@@ -30,6 +30,8 @@ Progress touches almost every model, which is why the data model needed designin
 
 Content authoring and marking are part of the product too. Lessons are written in the Django admin with a rich-text editor and Cloudinary image uploads. I teach these subjects, and I write and update all of the specialty subject content myself. Worded exam answers cannot be marked automatically, so they go to a marking queue, and the student sees the mark and written feedback once it is reviewed. The question bank has CSV import and export, a quiz generator and the marking queue.
 
+*Update, 14 December 2026: a command I run on my own computer can now mark worded answers with a local Ollama model. The feedback says it was marked by AI, and I can overwrite any mark.*
+
 My plan is to reach out to other specialists in their own subject areas, so the platform can grow beyond what I teach.
 
 ## Where it stands and what I would change

@@ -24,7 +24,7 @@ export const projects: Project[] = [
       "An end-to-end encrypted personal finance app for iOS and Android. It tracks transactions, budgets, savings goals and debts, and the server only ever stores ciphertext.",
     categories: ["Mobile Applications", "Backend and APIs"],
     stack: ["Flutter", "Dart", "Riverpod", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic"],
-    status: "Preparing for store release, submitted to App Store review",
+    status: "Not yet released (in App Store review; Google Play production access granted)",
     device: "phone",
     screenshots: [
       img("penny", "01_overview.png", "Penny overview screen with total balance, budgets and recent transactions"),
@@ -174,12 +174,13 @@ export const projects: Project[] = [
         "SQL and spreadsheet practice tools and a binary converter",
         "Students can report a mistake in a question, which goes to an admin review queue",
         "Question bank with CSV import and export, a quiz generator and a marking queue",
+        "Optional AI marking of worded answers with a local Ollama model, which the admin can overwrite",
       ],
       challenges: [
         {
-          challenge: "Worded exam answers cannot be marked automatically.",
+          challenge: "Worded exam answers are hard to mark automatically.",
           solution:
-            "They go to a marking queue in the admin, and the student sees the mark and written feedback once it is reviewed.",
+            "They go to a marking queue. A command I run on my own computer can mark them with a local Ollama model: the feedback is labelled \"Marked by AI\", I can overwrite any mark, and the student sees the result once it is marked.",
         },
         {
           challenge: "Students at different levels need different practice on the same topic.",
@@ -270,7 +271,7 @@ export const projects: Project[] = [
       "A fitness tracker for iOS and Android with training programmes, guided workouts, your own routines, progress charts and accounts that sync your workout log.",
     categories: ["Mobile Applications", "Backend and APIs"],
     stack: ["Flutter", "Dart", "FastAPI", "SQLAlchemy", "PostgreSQL", "SQLite"],
-    status: "Paused, not yet released",
+    status: "Not yet released",
     device: "phone",
     screenshots: [
       img("fitpass", "01-workouts.png", "FitPass workouts screen with categories and suggested programmes"),
